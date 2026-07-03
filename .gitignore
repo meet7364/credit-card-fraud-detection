@@ -1,0 +1,49 @@
+# Data — never commit raw or processed datasets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Trained model artifacts, scalers, SHAP plots — regenerable, often large
+models/artifacts/*
+!models/artifacts/.gitkeep
+
+# Logs — runtime/prediction logs, not source
+logs/*
+!logs/.gitkeep
+
+# Jupyter notebook checkpoints and cell output bloat
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# Python environment & cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables / secrets — critical, never commit these
+.env
+.env.*
+*.pem
+*.key
+config/secrets.yaml
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Docker
+docker/.env
+
+# Optuna / experiment tracking local dbs
+*.db
+optuna_study.db
