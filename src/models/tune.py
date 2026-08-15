@@ -71,7 +71,8 @@ def tune_xgboost(
     # Disable optuna logs to avoid cluttering output
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     
-    study = optuna.create_study(direction="maximize")
+    sampler = optuna.samplers.TPESampler(seed=random_state)
+    study = optuna.create_study(direction="maximize", sampler=sampler)
     print(f"Running Optuna study with {n_trials} trials to tune XGBoost, resample_method={resample_method}...")
     study.optimize(objective, n_trials=n_trials)
     

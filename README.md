@@ -8,16 +8,18 @@ A production-ready, portfolio-quality machine learning system built to detect fr
 
 Our final champion model is a **Tuned XGBoost Classifier** evaluated on the untouched, scaled test set (20% split) at the optimal cost-minimizing decision threshold:
 
-- **Precision-Recall AUC (PR-AUC / Average Precision):** `0.8686`
-- **Optimal Decision Threshold:** `0.5100` (derived via cost-minimization)
-- **Precision:** `73.50%` (minimizes customer verification friction)
+- **Precision-Recall AUC (PR-AUC / Average Precision):** `0.8724`
+- **Optimal Decision Threshold:** `0.5200` (derived via cost-minimization)
+- **Precision:** `71.07%` (minimizes customer verification friction)
 - **Recall:** `87.76%` (detects 86 out of 98 fraud cases)
-- **F1-Score:** `0.8000`
+- **F1-Score:** `0.7854`
+
+*(Rerun 2026-08-15: `notebooks/03_model_experiments.ipynb`'s pipeline replicated as a script — full CV comparison, Optuna tuning, final retrain, and test-set evaluation — after seeding Optuna's `TPESampler` in `src/models/tune.py`, which previously had no fixed seed. Two independent full reruns produced bit-for-bit identical results, confirming these numbers are now stable.)*
 
 ### Confusion Matrix (Test Split of 56,962 transactions):
 | Actual \ Predicted | Predicted Legitimate (0) | Predicted Fraudulent (1) |
 | :--- | :---: | :---: |
-| **Actual Legitimate (Class 0)** | 56,833 (True Negatives) | 31 (False Positives) |
+| **Actual Legitimate (Class 0)** | 56,829 (True Negatives) | 35 (False Positives) |
 | **Actual Fraudulent (Class 1)** | 12 (False Negatives) | 86 (True Positives) |
 
 ![PR Curve](docs/images/pr_curve.png)
@@ -62,7 +64,7 @@ Standard ML models output probabilities and apply a default threshold of $0.5$. 
 We sweep probability thresholds from $0.01$ to $0.99$ to minimize:
 $$\text{Total Operational Cost} = (FN \times Cost_{FN}) + (FP \times Cost_{FP})$$
 
-At the default threshold ($t=0.5$), the model produced **34 False Positives and 12 False Negatives**. Our sweep identified **$t = 0.51$** as the optimal threshold, reducing False Positives to 31 while maintaining a Recall of $87.76\%$ — lowering operational cost and customer friction.
+At the default threshold ($t=0.5$), the model produced **38 False Positives and 12 False Negatives**. Our sweep identified **$t = 0.52$** as the optimal threshold, reducing False Positives to 35 while maintaining a Recall of $87.76\%$ — lowering operational cost and customer friction.
 
 ---
 
